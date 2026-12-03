@@ -953,6 +953,16 @@ class Game:
                 elif self.state == "pause": self.state = "battle"
                 elif self.state != "menu": self.state = "menu"
                 return
+        if self.state == "pause" and e.type == pygame.JOYBUTTONDOWN:
+            if e.button == 0:
+                self.state = "battle"
+                return
+            if e.button == 1 and self.battle is not None:
+                self.start_wave(self.battle.wave, self.battle.endless)
+                return
+            if e.button == 2:
+                self.state = "menu"
+                return
         if self.state == "battle": self.battle.handle_event(e)
         if self.state == "menu" and e.type == pygame.MOUSEMOTION:
             for index, button in enumerate(self.menu_buttons()):
@@ -1107,7 +1117,7 @@ class Game:
             (pygame.Rect(490,470,300,58),"RETURN TO VILLAGE"),
         ]:
             Button(r,text).draw(self.canvas,self.font_small,pygame.mouse.get_pos())
-        self.center_text(self.canvas,"ESC  Resume     R  Restart",self.font_tiny,550,(180,190,205))
+        self.center_text(self.canvas,"ESC  Resume     R  Restart     Controller A/B/X",self.font_tiny,550,(180,190,205))
 
     def draw(self):
         if self.state=="menu": self.draw_menu()

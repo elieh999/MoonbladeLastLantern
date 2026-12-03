@@ -67,6 +67,20 @@ class MoonbladeTests(unittest.TestCase):
         summary = game.wave_summary(["walker", "runner", "walker", "boss"])
         self.assertEqual(summary, {"walker": 2, "runner": 1, "boss": 1})
 
+    def test_controller_pause_buttons_resume_restart_and_leave(self):
+        self.game.battle = game.Battle(self.game, 18, endless=True)
+        self.game.state = "pause"
+        self.game.handle_event(pygame.event.Event(pygame.JOYBUTTONDOWN, button=0))
+        self.assertEqual(self.game.state, "battle")
+        self.game.state = "pause"
+        current = self.game.battle
+        self.game.handle_event(pygame.event.Event(pygame.JOYBUTTONDOWN, button=1))
+        self.assertEqual(self.game.state, "battle")
+        self.assertIsNot(self.game.battle, current)
+        self.game.state = "pause"
+        self.game.handle_event(pygame.event.Event(pygame.JOYBUTTONDOWN, button=2))
+        self.assertEqual(self.game.state, "menu")
+
     def test_restart_from_pause_keeps_wave_and_mode(self):
         self.game.battle = game.Battle(self.game, 18, endless=True)
         self.game.state = "pause"
