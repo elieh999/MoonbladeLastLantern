@@ -81,6 +81,17 @@ class MoonbladeTests(unittest.TestCase):
         self.game.handle_event(pygame.event.Event(pygame.JOYBUTTONDOWN, button=2))
         self.assertEqual(self.game.state, "menu")
 
+    def test_dpad_moves_menu_and_wave_selection(self):
+        self.game.state = "menu"
+        self.game.menu_selection = 0
+        self.game.handle_event(pygame.event.Event(pygame.JOYHATMOTION, value=(0, -1)))
+        self.assertEqual(self.game.menu_selection, 1)
+        self.game.state = "waves"
+        self.game.save["unlocked"] = 8
+        self.game.wave_selection = 0
+        self.game.handle_event(pygame.event.Event(pygame.JOYHATMOTION, value=(1, 0)))
+        self.assertEqual(self.game.wave_selection, 1)
+
     def test_restart_from_pause_keeps_wave_and_mode(self):
         self.game.battle = game.Battle(self.game, 18, endless=True)
         self.game.state = "pause"

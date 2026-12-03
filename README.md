@@ -46,6 +46,7 @@ The bestiary explains each enemy's role, starting wave, health, and damage.
 * Pause or return with `Esc`
 * Restart the current wave with `R` while paused
 * On a controller pause screen, use `A` to resume, `B` to restart, or `X` to return to the village
+* Use the controller D-pad to navigate menus and choose waves
 * Toggle sound with `M`
 * Change sound volume with `[` and `]`
 * Toggle screen shake with `N`

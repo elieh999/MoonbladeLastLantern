@@ -885,6 +885,21 @@ class Game:
             self.controller = pygame.joystick.Joystick(e.device_index)
             self.toast = "Controller connected"
             self.toast_timer = 2
+        if e.type == pygame.JOYHATMOTION and e.value != (0, 0):
+            horizontal, vertical = e.value
+            if self.state == "menu":
+                self.menu_selection = wrapped_index(self.menu_selection, -vertical or horizontal, len(self.menu_buttons()))
+                self.sounds.play("click")
+                return
+            if self.state == "waves":
+                previous = self.wave_selection
+                if horizontal:
+                    self.wave_selection = grid_index(self.wave_selection, horizontal, 0, 5, self.save["unlocked"])
+                elif vertical:
+                    self.wave_selection = grid_index(self.wave_selection, 0, -vertical, 5, self.save["unlocked"])
+                if self.wave_selection != previous:
+                    self.sounds.play("click")
+                    return
         if e.type == pygame.JOYDEVICEREMOVED and self.controller and e.instance_id == self.controller.get_instance_id():
             self.controller = None
             self.toast = "Controller disconnected"
